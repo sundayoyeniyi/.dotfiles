@@ -66,6 +66,21 @@ model configuration. The OCR CLI must be v1.9.0+ for Review Pilot's structured J
 
 Secrets and proxy settings go in `secrets.zsh` / `proxy_install.zsh` (templates provided, gitignored).
 
+## Java (Temurin + Corretto)
+
+The Brewfile installs Temurin and Amazon Corretto 17, 21 and 25. `post-install/3-java-defaults.sh` registers them all with jenv, sets the global default to Temurin 21, and enables the jenv `export`, `gradle` and `maven` plugins (so `JAVA_HOME` follows the active version).
+
+Pick a vendor per project (there are no bare `21`-style aliases):
+
+```bash
+jenv versions                  # list: temurin-21, corretto-21, temurin64-21.x.y, ...
+jenv local corretto-21         # writes .java-version in the project
+jenv global temurin-21         # default outside projects
+jenv shell corretto-25         # current shell only
+```
+
+IntelliJ IDEA auto-detects every JDK under `/Library/Java/JavaVirtualMachines`. For a project, set File → Project Structure → SDK to the matching `temurin-N` or `amazon-corretto-N` entry and Gradle JVM to "Project SDK".
+
 ## WezTerm
 
 Configuration lives in `config/wezterm/`. Features:
