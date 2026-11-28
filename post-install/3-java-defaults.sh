@@ -36,15 +36,6 @@ do
   fi
 done
 
-# Remove legacy vendor-less aliases (17, 17.0, 17.0.18, 21, ...) created by
-# earlier versions of this script; they silently resolved to Temurin.
-for link in "$jenv_root"/versions/*(N@)
-do
-  if [[ "${link:t}" =~ '^[0-9]+(\.[0-9]+)*$' ]]; then
-    rm -f "$link"
-  fi
-done
-
 for entry in "${jdks[@]}"
 do
   alias_name="${entry%%:*}"
@@ -53,6 +44,7 @@ do
   if [ -d "$java_home" ]; then
     jenv add "$java_home"
     ln -sfn "$java_home" "$jenv_root/versions/$alias_name"
+    touch "$jenv_root/$alias_name.time"
   else
     echo "skipping $alias_name (not installed: $java_home)"
   fi
@@ -60,10 +52,19 @@ done
 
 jenv refresh-versions
 
+# Remove legacy vendor-less aliases (17, 17.0, 17.0.18, 21, ...) recreated by
+# `jenv add`; they would silently resolve to whichever vendor was added last.
+for link in "$jenv_root"/versions/*(N@)
+do
+  if [[ "${link:t}" =~ '^[0-9]+(\.[0-9]+)*$' ]]; then
+    rm -f "$link"
+  fi
+done
+
 # Export JAVA_HOME per project and teach Gradle/Maven to follow jenv.
 for plugin in export gradle maven
 do
-  jenv enable-plugin "$plugin" >/dev/null 2>&1 || true
+  jenv sh-enable-plugin "$plugin" >/dev/null
 done
 
 jenv_global_version=""
@@ -71,11 +72,11 @@ jenv_global_version=""
 while IFS= read -r version_name
 do
   case "$version_name" in
-    temurin64-21.*)
+    corretto64-21.*)
       jenv_global_version="$version_name"
       break
       ;;
-    temurin-21)
+    corretto-21)
       if [ -z "$jenv_global_version" ]; then
         jenv_global_version="$version_name"
       fi
@@ -86,7 +87,7 @@ $(jenv versions --bare)
 EOF2
 
 if [ -z "$jenv_global_version" ]; then
-  echo "Unable to find an installed Temurin 21 runtime in jenv"
+  echo "Unable to find an installed Corretto 21 runtime in jenv"
   exit 1
 fi
 
