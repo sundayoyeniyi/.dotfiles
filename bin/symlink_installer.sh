@@ -22,3 +22,6 @@ for config_file_source in ${config_files}
     mkdir -p "$(dirname "$config_file")"
     ln -s -f -v "$config_file_source" "$config_file"
   done
+
+# Point git at the global gitignore linked above (~/.gitignore).
+git config --global core.excludesFile "$HOME/.gitignore"

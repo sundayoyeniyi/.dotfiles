@@ -26,3 +26,6 @@ logs/
 
 # Graphify generated output
 **/graphify-out/
+
+# Local environment files that usually hold secrets
+.env

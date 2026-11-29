@@ -64,7 +64,7 @@ model configuration. The OCR CLI must be v1.9.0+ for Review Pilot's structured J
 - **Aliases** — Git, Gradle, Docker, IDE, and script shortcuts
 - **Prompt** — Custom prompt with Git status via `__git_ps1`
 
-Secrets and proxy settings go in `secrets.zsh` / `proxy_install.zsh` (templates provided, gitignored).
+Secrets and proxy settings go in `zsh-config/` copies of `98-secrets.zsh.template` and `99-proxy.zsh.template` (for example `zsh-config/secrets.zsh` or `zsh-config/98-secrets.zsh`). Any `zsh-config/*secrets*.zsh` or `zsh-config/*proxy*.zsh` file is gitignored. Keep these files at mode 600.
 
 ## Java (Temurin + Corretto)
 

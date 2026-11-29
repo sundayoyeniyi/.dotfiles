@@ -16,7 +16,7 @@ alias gi='git init'
 alias gc='git clone'
 alias gb='git branch'
 alias gs='git status -sb'
-alias ga='git add -a'
+alias ga='git add -A'
 alias gcm='git commit -m'
 alias gpl='git pull'
 alias gps='git push'
@@ -50,3 +50,7 @@ alias dps='docker ps -a'
 
 #Python aliases
 alias py='python3'
+
+#dotfiles aliases
+# Pull the install clone (fast-forward only) and refresh symlinks. Open a new shell afterwards.
+alias dotsync='git -C ~/.dotfiles pull --ff-only && ~/.dotfiles/bin/symlink_installer.sh'

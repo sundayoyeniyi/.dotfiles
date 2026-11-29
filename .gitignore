@@ -156,6 +156,11 @@ zsdoc/data
 # End of https://www.toptal.com/developers/gitignore/api/zsh,intellij+all,macos,homebrew
 
 backup
-proxy/proxy_install.zsh
-secrets.zsh
 .gradle
+
+# Machine-local config copied from the *.template files. Never commit these.
+secrets.zsh
+zsh-config/*secrets*.zsh
+zsh-config/*proxy*.zsh
+.env
+.env.*

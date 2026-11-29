@@ -1,7 +1,10 @@
 local M = {}
 
+-- Interactive login shell (-lic) so ~/.zshrc runs: nvm and jenv load and pick up
+-- the project's .nvmrc / .java-version. A plain -lc shell skips ~/.zshrc, which
+-- left these panes with no node and the macOS default JDK.
 function M.zsh(command)
-  return { "/bin/zsh", "-lc", command }
+  return { "/bin/zsh", "-lic", command }
 end
 
 function M.wrap(command)
