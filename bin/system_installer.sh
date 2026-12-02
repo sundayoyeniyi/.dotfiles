@@ -4,6 +4,10 @@ set -euo pipefail
 
 BREWFILE="${ZSH:-$HOME/.dotfiles}/Brewfile"
 
+# mermaid-cli's puppeteer dependency would otherwise download its own Chrome; we use the installed one
+# (see zsh-config/16-mermaid.zsh). Exported so post-install scripts and nvm default-packages inherit it.
+export PUPPETEER_SKIP_DOWNLOAD=1
+
 REMOVED_FORMULAE=(
   node
 )
@@ -15,6 +19,7 @@ REMOVED_CASKS=(
 GLOBAL_NPM_PACKAGES=(
   "@alibaba-group/open-code-review"
   "@fission-ai/openspec"
+  "@mermaid-js/mermaid-cli"
 )
 
 # To remove a global npm package, move its entry from GLOBAL_NPM_PACKAGES to here.
